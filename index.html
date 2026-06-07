@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERIC_OS v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+  <!-- ========== BOOT SCREEN ========== -->
+  <div id="boot-screen">
+    <div class="boot-content">
+      <pre class="boot-logo" aria-hidden="true">
+ ███████╗██████╗ ██╗ ██████╗     ██████╗ ███████╗
+ ██╔════╝██╔══██╗██║██╔════╝    ██╔═══██╗██╔════╝
+ █████╗  ██████╔╝██║██║         ██║   ██║███████╗
+ ██╔══╝  ██╔══██╗██║██║         ██║   ██║╚════██║
+ ███████╗██║  ██║██║╚██████╗    ╚██████╔╝███████║
+ ╚══════╝╚═╝  ╚═╝╚═╝ ╚═════╝     ╚═════╝ ╚══════╝
+      </pre>
+      <div class="boot-text" id="boot-text"></div>
+      <div class="boot-progress-bar">
+        <div class="boot-progress-fill" id="boot-progress"></div>
+      </div>
+      <div class="boot-skip">Press any key to skip</div>
+    </div>
+  </div>
+
+  <!-- ========== CRT OVERLAY ========== -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="crt-scanlines" aria-hidden="true"></div>
+
+  <!-- ========== DESKTOP ========== -->
+  <div id="desktop" class="desktop hidden">
+
+    <!-- Pixel Starfield Background -->
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <!-- Desktop Icons -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" data-window="about" tabindex="0">
+        <div class="icon-img icon-about"><i class="ph-bold ph-user"></i></div>
+        <span class="icon-label">About Me</span>
+      </div>
+      <div class="desktop-icon" data-window="projects" tabindex="0">
+        <div class="icon-img icon-projects"><i class="ph-bold ph-folder-open"></i></div>
+        <span class="icon-label">Projects</span>
+      </div>
+      <div class="desktop-icon" data-window="skills" tabindex="0">
+        <div class="icon-img icon-skills"><i class="ph-bold ph-chart-bar"></i></div>
+        <span class="icon-label">Skills</span>
+      </div>
+      <div class="desktop-icon" data-window="social" tabindex="0">
+        <div class="icon-img icon-social"><i class="ph-bold ph-globe-simple"></i></div>
+        <span class="icon-label">Social</span>
+      </div>
+      <div class="desktop-icon" data-window="contact" tabindex="0">
+        <div class="icon-img icon-contact"><i class="ph-bold ph-terminal"></i></div>
+        <span class="icon-label">Contact</span>
+      </div>
+    </div>
+
+    <!-- ========== WINDOWS ========== -->
+
+    <!-- About Me Window -->
+    <div class="window hidden" id="window-about" data-window="about">
+      <div class="window-titlebar">
+        <div class="window-title">
+          <i class="ph-bold ph-user window-icon"></i> About Me
+        </div>
+        <div class="window-controls">
+          <button class="win-btn win-minimize" aria-label="Minimize">_</button>
+          <button class="win-btn win-maximize" aria-label="Maximize">□</button>
+          <button class="win-btn win-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="about-content">
+          <div class="about-avatar">
+            <div class="pixel-avatar" aria-label="Pixel avatar"></div>
+          </div>
+          <div class="about-info">
+            <h2 class="about-name">Eric Jiang</h2>
+            <div class="about-tags">
+              <span class="tag tag-green">Student</span>
+              <span class="tag tag-blue">Creator</span>
+              <span class="tag tag-pink">Gamer</span>
+              <span class="tag tag-yellow">Geek</span>
+            </div>
+            <p class="about-bio typewriter" id="about-bio"></p>
+            <div class="about-interests">
+              <div class="interest-item">
+                <i class="ph-bold ph-game-controller interest-icon"></i>
+                <span>Gaming</span>
+              </div>
+              <div class="interest-item">
+                <i class="ph-bold ph-code interest-icon"></i>
+                <span>Tech</span>
+              </div>
+              <div class="interest-item">
+                <i class="ph-bold ph-music-note interest-icon"></i>
+                <span>Music</span>
+              </div>
+              <div class="interest-item">
+                <i class="ph-bold ph-film-strip interest-icon"></i>
+                <span>Movies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Window -->
+    <div class="window hidden" id="window-projects" data-window="projects">
+      <div class="window-titlebar">
+        <div class="window-title">
+          <i class="ph-bold ph-folder-open window-icon"></i> Projects
+        </div>
+        <div class="window-controls">
+          <button class="win-btn win-minimize" aria-label="Minimize">_</button>
+          <button class="win-btn win-maximize" aria-label="Maximize">□</button>
+          <button class="win-btn win-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-thumb placeholder-thumb">
+              <i class="ph-bold ph-rocket"></i>
+            </div>
+            <div class="project-info">
+              <h3>Project Alpha</h3>
+              <p>Coming soon...</p>
+              <span class="tag tag-green">Code</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumb placeholder-thumb">
+              <i class="ph-bold ph-paint-brush"></i>
+            </div>
+            <div class="project-info">
+              <h3>Project Beta</h3>
+              <p>Coming soon...</p>
+              <span class="tag tag-pink">Design</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumb placeholder-thumb">
+              <i class="ph-bold ph-game-controller"></i>
+            </div>
+            <div class="project-info">
+              <h3>Project Gamma</h3>
+              <p>Coming soon...</p>
+              <span class="tag tag-blue">Game</span>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-thumb placeholder-thumb">
+              <i class="ph-bold ph-robot"></i>
+            </div>
+            <div class="project-info">
+              <h3>Project Delta</h3>
+              <p>Coming soon...</p>
+              <span class="tag tag-yellow">AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Window -->
+    <div class="window hidden" id="window-skills" data-window="skills">
+      <div class="window-titlebar">
+        <div class="window-title">
+          <i class="ph-bold ph-chart-bar window-icon"></i> Skills
+        </div>
+        <div class="window-controls">
+          <button class="win-btn win-minimize" aria-label="Minimize">_</button>
+          <button class="win-btn win-maximize" aria-label="Maximize">□</button>
+          <button class="win-btn win-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="skills-section">
+          <h3 class="skills-category">&lt;Code /&gt;</h3>
+          <div class="skill-row" data-level="8">
+            <span class="skill-name">HTML/CSS</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.8</span>
+          </div>
+          <div class="skill-row" data-level="6">
+            <span class="skill-name">JavaScript</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.6</span>
+          </div>
+          <div class="skill-row" data-level="5">
+            <span class="skill-name">Python</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.5</span>
+          </div>
+        </div>
+        <div class="skills-section">
+          <h3 class="skills-category">&lt;Design /&gt;</h3>
+          <div class="skill-row" data-level="7">
+            <span class="skill-name">Figma</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.7</span>
+          </div>
+          <div class="skill-row" data-level="6">
+            <span class="skill-name">Pixel Art</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.6</span>
+          </div>
+        </div>
+        <div class="skills-section">
+          <h3 class="skills-category">&lt;Tools /&gt;</h3>
+          <div class="skill-row" data-level="5">
+            <span class="skill-name">Git</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.5</span>
+          </div>
+          <div class="skill-row" data-level="7">
+            <span class="skill-name">VS Code</span>
+            <div class="skill-bar"><div class="skill-blocks"></div></div>
+            <span class="skill-level">Lv.7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Window -->
+    <div class="window hidden" id="window-social" data-window="social">
+      <div class="window-titlebar">
+        <div class="window-title">
+          <i class="ph-bold ph-globe-simple window-icon"></i> Social
+        </div>
+        <div class="window-controls">
+          <button class="win-btn win-minimize" aria-label="Minimize">_</button>
+          <button class="win-btn win-maximize" aria-label="Maximize">□</button>
+          <button class="win-btn win-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="social-grid">
+          <a href="#" class="social-card" target="_blank" rel="noopener">
+            <div class="social-icon social-github"><i class="ph-bold ph-github-logo"></i></div>
+            <span class="social-name">GitHub</span>
+            <span class="social-handle">@ericjiang</span>
+          </a>
+          <div class="social-card" id="social-wechat">
+            <div class="social-icon social-wechat-icon"><i class="ph-bold ph-chat-circle"></i></div>
+            <span class="social-name">WeChat</span>
+            <span class="social-handle">Scan QR</span>
+          </div>
+          <a href="mailto:hello@ericjiang.dev" class="social-card">
+            <div class="social-icon social-email"><i class="ph-bold ph-envelope-simple"></i></div>
+            <span class="social-name">Email</span>
+            <span class="social-handle">hello@ericjiang.dev</span>
+          </a>
+          <a href="#" class="social-card" target="_blank" rel="noopener">
+            <div class="social-icon social-bilibili"><i class="ph-bold ph-play"></i></div>
+            <span class="social-name">Bilibili</span>
+            <span class="social-handle">@EricJiang</span>
+          </a>
+        </div>
+        <!-- WeChat QR Modal -->
+        <div class="qr-modal hidden" id="qr-modal">
+          <div class="qr-content">
+            <div class="qr-placeholder">QR Code Here</div>
+            <p>Scan to add me on WeChat</p>
+            <button class="qr-close">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Window (Terminal Style) -->
+    <div class="window hidden" id="window-contact" data-window="contact">
+      <div class="window-titlebar titlebar-terminal">
+        <div class="window-title">
+          <i class="ph-bold ph-terminal window-icon"></i> Terminal — Contact
+        </div>
+        <div class="window-controls">
+          <button class="win-btn win-minimize" aria-label="Minimize">_</button>
+          <button class="win-btn win-maximize" aria-label="Maximize">□</button>
+          <button class="win-btn win-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-body terminal-body">
+        <div class="terminal-output" id="terminal-output">
+          <div class="terminal-line">ERIC_OS Terminal v1.0</div>
+          <div class="terminal-line">Type "help" for available commands.</div>
+          <div class="terminal-line">---</div>
+        </div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">eric@portfolio:~$</span>
+          <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pet Interaction Window -->
+    <div class="window hidden" id="window-pet" data-window="pet">
+      <div class="window-titlebar">
+        <div class="window-title">
+          <i class="ph-bold ph-cat window-icon"></i> Pixel Pet
+        </div>
+        <div class="window-controls">
+          <button class="win-btn win-minimize" aria-label="Minimize">_</button>
+          <button class="win-btn win-maximize" aria-label="Maximize">□</button>
+          <button class="win-btn win-close" aria-label="Close">×</button>
+        </div>
+      </div>
+      <div class="window-body pet-window-body">
+        <div class="pet-display">
+          <div class="pet-sprite-large"></div>
+          <div class="pet-mood" id="pet-mood">Mood: Happy</div>
+        </div>
+        <div class="pet-stats">
+          <div class="pet-stat-row">
+            <span class="pet-stat-label">Happiness</span>
+            <div class="pet-stat-bar"><div class="pet-stat-fill" id="pet-happiness" style="width:80%"></div></div>
+          </div>
+          <div class="pet-stat-row">
+            <span class="pet-stat-label">Energy</span>
+            <div class="pet-stat-bar"><div class="pet-stat-fill pet-fill-blue" id="pet-energy" style="width:60%"></div></div>
+          </div>
+        </div>
+        <div class="pet-actions">
+          <button class="pet-action-btn" data-action="feed"><i class="ph-bold ph-cookie"></i> Feed</button>
+          <button class="pet-action-btn" data-action="play"><i class="ph-bold ph-football"></i> Play</button>
+          <button class="pet-action-btn" data-action="pet"><i class="ph-bold ph-heart"></i> Pet</button>
+          <button class="pet-action-btn" data-action="sleep"><i class="ph-bold ph-moon"></i> Sleep</button>
+        </div>
+        <div class="pet-log" id="pet-log">
+          <div class="pet-log-line">Pixel cat is happy to see you!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== DESKTOP PET ========== -->
+    <div id="desktop-pet" class="desktop-pet">
+      <div class="pet-sprite"></div>
+      <div class="pet-bubble hidden" id="pet-bubble"></div>
+    </div>
+
+    <!-- ========== TASKBAR ========== -->
+    <div class="taskbar">
+      <div class="taskbar-windows" id="taskbar-windows"></div>
+      <div class="taskbar-clock" id="taskbar-clock"></div>
+    </div>
+
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/eastereggs.js"></script>
+</body>
+</html>
